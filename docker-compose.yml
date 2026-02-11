@@ -1,0 +1,26 @@
+services:
+  ml-service:
+    build:
+      context: ./services/ml_service
+    environment:
+      MODEL_DIR: /app/data/artifacts
+      INDEX_DIR: /app/data/index
+      DOCS_PATH: /app/data/insights/documents.jsonl
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "8000:8000"
+
+  api-gateway:
+    build:
+      context: ./services/api_gateway
+    environment:
+      PORT: 3000
+      PY_SERVICE_URL: http://ml-service:8000
+    depends_on:
+      - ml-service
+    ports:
+      - "3000:3000"
+
