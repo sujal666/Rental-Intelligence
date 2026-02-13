@@ -8,7 +8,7 @@ export default function HomePage() {
     <>
       <section className={styles.hero}>
         <div className={styles.heroBg} aria-hidden="true">
-          <Image src="/mumbai3.jpg" alt="" fill priority sizes="100vw" className={styles.heroBgImage} />
+          <Image src="/mumbai2.jpg" alt="" fill priority sizes="100vw" className={styles.heroBgImage} />
           <div className={styles.heroBgOverlay} />
         </div>
         <div className={styles.heroInner}>
@@ -20,12 +20,12 @@ export default function HomePage() {
               grounded questions over the dataset insights.
             </p>
             <div className={styles.ctas}>
-              <Link className={styles.ctaPrimary} href="/predict">
+              <Link className={styles.ctaSecondary} href="/predict">
                 Get started
               </Link>
-              <Link className={styles.ctaSecondary} href="/insights">
+              {/* <Link className={styles.ctaSecondary} href="/insights">
                 Explore insights
-              </Link>
+              </Link> */}
             </div>
           </div>
         </div>
