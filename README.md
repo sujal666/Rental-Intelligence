@@ -95,27 +95,3 @@ npm run dev
 
 UI: `http://localhost:3100`
 
-## Docker (optional)
-
-1) Generate artifacts first (prepare/train/insights/index), then:
-
-```powershell
-copy .env.example .env
-docker compose up --build
-```
-
-Gateway: `http://localhost:3000`  
-ML service: `http://localhost:8000/docs`
-
-## Environment variables
-
-Gateway (`services/api_gateway/.env`):
-- `PORT` (default `3000`)
-- `PY_SERVICE_URL` (default `http://localhost:8000`)
-
-ML service:
-- `MODEL_DIR` (default `data/artifacts`)
-- `INDEX_DIR` (default `data/index`)
-- `DOCS_PATH` (default `data/insights/documents.jsonl`)
-- `OPENAI_API_KEY` (optional; enables generated answers)
-- `OPENAI_MODEL` (default `gpt-4o-mini`)
